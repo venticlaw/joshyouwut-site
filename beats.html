@@ -24,8 +24,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/jyw-logo.svg">
     <link rel="stylesheet" href="css/site.css?v=20260801-mobile-card-contrast">
     <link rel="stylesheet" href="css/beat-store.css?v=20261124-unified">
+    <link rel="stylesheet" href="css/listening-room.css?v=listening-room-v1">
   </head>
-  <body class="beat-store-page">
+  <body class="beat-store-page listening-room">
     <header class="site-header" data-site-header>
       <a class="brand-lockup" href="index.html" aria-label="JoshYouWut home">
         <img class="brand-mark" src="assets/jyw-logo.svg" alt="" aria-hidden="true">
@@ -33,10 +34,10 @@
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span></span><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" data-site-nav>
-        <a href="services.html">Services</a>
-        <a href="beats.html">Beats</a>
-        <a href="sync.html">SYNC</a>
-        <a class="nav-cta" href="services.html">Artist packages</a>
+        <a href="https://joshyouwut.com/services.html">Services</a>
+        <a href="#beats">Beats</a>
+        <a href="https://joshyouwut.com/sync.html">SYNC</a>
+        <a class="nav-cta" href="https://joshyouwut.com/services.html">Artist packages</a>
       </nav>
     </header>
 
@@ -62,26 +63,29 @@
     </article>
 
     <main id="top">
-      <section class="hero section-shell page-hero">
+      <section class="hero page-hero listening-hero">
         <div class="hero-copy">
-          <p class="eyebrow">Beat store</p>
-          <h1>JoshYouWut beats</h1>
-          <p class="hero-lede">Find your sound. Preview the catalog. Make your next record.</p>
+          <p class="eyebrow">JoshYouWut</p>
+          <h1>Your next record<br>starts here.</h1>
+          <p class="hero-lede">Original beats. Your voice. One record.</p>
+          <a class="button primary" href="#beats">Find your sound <span aria-hidden="true">&#8595;</span></a>
         </div>
       </section>
 
       <section class="section-shell split-section beat-store-section section-band beat-band" id="beats">
         <div class="section-heading">
           <p class="eyebrow">Catalog</p>
-          <h2>All beats</h2>
+          <h2>Find your sound.</h2>
           <a href="#licensing">Compare licenses</a>
         </div>
         <div class="beat-store" data-beat-store>
           <form class="beat-search" data-beat-search role="search" aria-label="Search beats">
+            <h3>Refine your search</h3>
             <label>Search<input type="search" data-beat-query placeholder="Title, mood, or tag"></label>
             <label>Genre<select data-beat-genre><option value="all">All genres</option></select></label>
-            <label>BPM min<input type="number" data-bpm-min min="0" max="999" inputmode="numeric"></label>
-            <label>BPM max<input type="number" data-bpm-max min="0" max="999" inputmode="numeric"></label>
+            <fieldset><legend>Tempo (BPM)</legend><label>From<input type="number" data-bpm-min min="1" max="999" inputmode="numeric" placeholder="Any"></label><label>To<input type="number" data-bpm-max min="1" max="999" inputmode="numeric" placeholder="Any"></label></fieldset>
+            <label>Key<select data-beat-key><option value="all">All keys</option></select></label>
+            <label>Sort by<select data-beat-sort><option value="featured">Featured first</option><option value="bpm-low">BPM: low to high</option><option value="bpm-high">BPM: high to low</option><option value="title">Title A-Z</option></select></label>
             <button class="button secondary" type="reset">Clear</button>
           </form>
           <p data-beat-count role="status" aria-live="polite">Loading beats...</p>
@@ -90,6 +94,7 @@
           <div class="beat-grid" data-beat-grid aria-busy="true"></div>
         </div>
       </section>
+      <section class="service-routes section-shell" aria-label="More ways to work with Josh"><a href="https://joshyouwut.com/services.html">Build a record with Josh <span aria-hidden="true">&#8599;</span></a><a href="https://joshyouwut.com/sync.html">Sync &amp; licensing <span aria-hidden="true">&#8599;</span></a></section>
 
       <details class="section-shell licensing-section section-band license-band" id="licensing" data-license-guide>
         <summary>Compare licenses and delivery</summary>
@@ -147,7 +152,7 @@
       </div>
       <a href="#top">Back to top</a>
     </footer>
-    <script src="js/site.js?v=20261224-gumroad-starter"></script>
+    <script src="js/site.js?v=listening-room-v1"></script>
     <script src="js/beat-player.js?v=20261124-unified-player"></script>
   </body>
 </html>

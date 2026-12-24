@@ -295,6 +295,10 @@ const queryInput = document.querySelector("[data-beat-query]");
 const genreInput = document.querySelector("[data-beat-genre]");
 const bpmMinInput = document.querySelector("[data-bpm-min]");
 const bpmMaxInput = document.querySelector("[data-bpm-max]");
+const keyInput = document.querySelector("[data-beat-key]");
+const sortInput = document.querySelector("[data-beat-sort]");
+const artByBeat = {};
+const artFor = beat => artByBeat[beat.catalog_beat_id || beat.id] || "assets/jyw-logo.svg";
 const playState = document.querySelector("[data-play-state]");
 const catalogMessage = document.querySelector("[data-catalog-message]");
 const catalogRetry = document.querySelector("[data-catalog-retry]");
@@ -307,18 +311,29 @@ const visibleBeatEntries = () => beats.map((beat, index) => ({ ...beat, index })
   const query = queryInput?.value.trim().toLowerCase() || "";
   const genre = genreInput?.value || activeBeatFilter;
   return (genre === "all" || beat.genres?.includes(genre) || beat.tags.includes(genre)) &&
+    (!keyInput || keyInput.value === "all" || beat.key === keyInput.value) &&
     (!bpmMinInput?.value || (Number.isFinite(beat.bpm) && beat.bpm >= Number(bpmMinInput.value))) &&
     (!bpmMaxInput?.value || (Number.isFinite(beat.bpm) && beat.bpm <= Number(bpmMaxInput.value))) &&
     [beat.title, beat.lane, beat.use, beat.description, ...beat.tags, ...(beat.genres || [])].join(" ").toLowerCase().includes(query);
+}).sort((a, b) => {
+  const mode = sortInput?.value;
+  if (mode === "title") return a.title.localeCompare(b.title);
+  if (mode === "bpm-low" || mode === "bpm-high") {
+    if (a.bpm === null) return b.bpm === null ? 0 : 1;
+    if (b.bpm === null) return -1;
+    return mode === "bpm-low" ? a.bpm - b.bpm : b.bpm - a.bpm;
+  }
+  return (a.featured_order ?? Infinity) - (b.featured_order ?? Infinity) || a.title.localeCompare(b.title);
 });
 
 const renderBeatCards = () => {
   if (!beatGrid) return;
   const visibleBeats = visibleBeatEntries();
+  const invalidTempo = bpmMinInput?.value && bpmMaxInput?.value && Number(bpmMinInput.value) > Number(bpmMaxInput.value);
   const count = document.querySelector("[data-beat-count]");
   if (count) count.textContent = catalogState === "ready" ? `${visibleBeats.length} of ${beats.length} previews` : "";
   if (catalogMessage && catalogState === "ready") catalogMessage.textContent = !beats.length ? "No published beats yet." :
-    !visibleBeats.length ? "No beats match these filters. Try another search or clear the filters." : "";
+    invalidTempo ? "From BPM must be lower than or equal to To BPM." : !visibleBeats.length ? "No beats match these filters. Try another search or clear the filters." : "";
   [previousBeatButton, nextBeatButton].forEach((button) => { if (button) button.disabled = !visibleBeats.length; });
 
   beatGrid.innerHTML = visibleBeats
@@ -326,6 +341,7 @@ const renderBeatCards = () => {
       (beat) => `
         <article class="store-card beat-card track-row ${beat.index === activeBeatIndex ? "is-active" : ""}" data-beat-card="${beat.index}">
           <button class="beat-card-button" type="button" data-load-beat="${beat.index}" aria-label="${beat.index === activeBeatIndex && !beatAudio?.paused ? "Pause" : "Play"} ${escapeHtml(beat.title)}" ${beat.index === activeBeatIndex ? 'aria-current="true"' : ""}>
+            <img class="track-art" src="${escapeHtml(artFor(beat))}" alt="" width="64" height="64" loading="lazy">
             <span class="play-icon" aria-hidden="true"></span>
             <span>
               <strong>${escapeHtml(beat.title)}</strong>
@@ -334,7 +350,7 @@ const renderBeatCards = () => {
           </button>
           ${Number.isFinite(beat.featured_order) ? '<span class="beat-featured">Featured</span>' : ""}
           <span class="track-genre">${escapeHtml(beat.lane)}</span>
-          <button class="button secondary track-license" type="button" data-open-license="${beat.index}" aria-label="Choose a license for ${escapeHtml(beat.title)}">License <span>${escapeHtml(beatLicenseTiers.starter.price)}</span></button>
+          <div class="track-purchase">${beatLicenseTiers.starter.live && validBeatCheckoutUrl(beatLicenseTiers.starter.urlsByBeat?.[beat.id]) ? buildBeatCheckoutAction(beat, "starter") : ""}<button class="button secondary track-license" type="button" data-open-license="${beat.index}" aria-label="Choose a license for ${escapeHtml(beat.title)}">License details</button></div>
         </article>
       `
     )
@@ -411,6 +427,8 @@ const loadBeat = (index, shouldPlay = false) => {
   beatAudio.dataset.previewDuration = String(beat.duration_seconds || 60);
   if (playState) playState.textContent = `Ready: ${beat.title}`;
   currentTitle.textContent = beat.title;
+  const playerArt = document.querySelector('.beat-player-art img');
+  if (playerArt) playerArt.src = artFor(beat);
   currentTitle.title = beat.title;
   currentDescription.textContent = beat.description;
   currentBpm.textContent = Number.isFinite(beat.bpm) ? beat.bpm : "Not listed";
@@ -471,6 +489,17 @@ const fetchBeatCatalog = async () => {
   if (catalogRetry) catalogRetry.hidden = true;
   renderBeatCards();
   try {
+    try {
+      const artworkResponse = await fetch('design/artwork-manifest.json');
+      if (artworkResponse.ok) {
+        const artwork = await artworkResponse.json();
+        if (artwork.schema === 'jyw-tactile-ink-v1') {
+          for (const [id, item] of Object.entries(artwork.beats || {})) {
+            if (/^design\/[a-z0-9-]+\.jpg$/.test(item.file) && ['approved', 'local-preview'].includes(item.review)) artByBeat[id] = item.file;
+          }
+        }
+      }
+    } catch { /* Missing art falls back to the official mark, never another track. */ }
     const response = await fetch(catalogUrl.href, { cache: "no-store" });
     if (!response.ok) throw new Error("Catalog unavailable");
     const catalog = await response.json();
@@ -496,6 +525,11 @@ const fetchBeatCatalog = async () => {
       return rankA - rankB || a.title.localeCompare(b.title);
     });
     catalogState = "ready";
+    if (keyInput) {
+      const selectedKey = keyInput.value;
+      keyInput.replaceChildren(new Option("All keys", "all"), ...[...new Set(beats.map(beat => beat.key))].sort().map(key => new Option(key, key)));
+      if ([...keyInput.options].some(option => option.value === selectedKey)) keyInput.value = selectedKey;
+    }
     if (genreInput) {
       const selected = genreInput.value;
       genreInput.replaceChildren(new Option("All genres", "all"), ...[...new Set(beats.flatMap((beat) => beat.genres || beat.tags))].sort().map((tag) => new Option(tag, tag)));
@@ -551,7 +585,7 @@ if (beatGrid && beatAudio) {
   beatAudio.addEventListener("error", () => { if (playState) playState.textContent = "Preview unavailable. Choose another beat or retry with the audio controls."; });
   document.querySelector("[data-beat-search]")?.addEventListener("submit", (event) => event.preventDefault());
   document.querySelector("[data-beat-search]")?.addEventListener("reset", () => setTimeout(renderBeatCards, 0));
-  [queryInput, genreInput, bpmMinInput, bpmMaxInput].forEach((input) => input?.addEventListener("input", renderBeatCards));
+  [queryInput, genreInput, bpmMinInput, bpmMaxInput, keyInput, sortInput].forEach((input) => input?.addEventListener("input", renderBeatCards));
   catalogRetry?.addEventListener("click", fetchBeatCatalog);
 
   beatFilterButtons.forEach((button) => {
@@ -809,6 +843,7 @@ const applyCheckoutConfig = () => {
   }
 
   if (beatGrid && beatAudio) {
+    renderBeatCards();
     beatGrid.querySelectorAll(".track-license span").forEach((price) => { price.textContent = beatLicenseTiers.starter.price; });
     renderPlayerActions();
     if (licenseDialog?.open) openBeatLicense(Number(licenseDialog.dataset.beatIndex));

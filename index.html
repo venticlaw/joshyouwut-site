@@ -6,10 +6,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>JoshYouWut | Beats, Artist Packages, SYNC</title>
-    <meta name="description" content="JoshYouWut is a producer-led storefront for beats, artist packages, custom production, mixing, mastering, and SYNC/custom music inquiries.">
-    <meta property="og:title" content="JoshYouWut | Beats, Artist Packages, SYNC">
-    <meta property="og:description" content="Buy beats directly. Contact Josh for artist packages, custom rights, and SYNC briefs.">
+    <title>Beat Store | JoshYouWut</title>
+    <meta name="description" content="Preview JoshYouWut beats, pick the license that matches the release, and build the record like it matters.">
+    <meta property="og:title" content="JoshYouWut Beat Store">
+    <meta property="og:description" content="Preview beats, pick the right license, and build the record like it matters.">
     <meta property="og:image" content="https://joshyouwut.com/assets/brand/jyw-share-logo-v1.png">
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
@@ -22,64 +22,121 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="assets/jyw-logo.svg">
-    <link rel="stylesheet" href="css/site.css?v=20260803-mac-daw-compat">
+    <link rel="stylesheet" href="css/site.css?v=20260801-mobile-card-contrast">
+    <link rel="stylesheet" href="css/beat-store.css?v=20261124-unified">
+    <link rel="stylesheet" href="css/listening-room.css?v=listening-room-v1">
   </head>
-  <body>
+  <body class="beat-store-page listening-room">
     <header class="site-header" data-site-header>
       <a class="brand-lockup" href="index.html" aria-label="JoshYouWut home">
         <img class="brand-mark" src="assets/jyw-logo.svg" alt="" aria-hidden="true">
-        <span><strong>JoshYouWut</strong><small>Beats · Records · SYNC</small></span>
+        <span><strong>JoshYouWut</strong><small>Beat store</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span></span><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" data-site-nav>
-        <a href="beats.html">Beats</a>
-        <a href="services.html">Artist packages</a>
-        <a href="sync.html">SYNC</a>
-        <a class="nav-cta" href="beats.html">Shop beats</a>
+        <a href="https://joshyouwut.com/services.html">Services</a>
+        <a href="#beats">Beats</a>
+        <a href="https://joshyouwut.com/sync.html">SYNC</a>
+        <a class="nav-cta" href="https://joshyouwut.com/services.html">Artist packages</a>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero section-shell storefront-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Serious artist checkpoint</p>
-          <h1>Buy the sound. Build the record.</h1>
-          <p class="hero-lede">If the music is just a hobby, any beat will do. If you are building a real catalog, pick the sound, sharpen the mix, and move like the release matters.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="beats.html">Shop beats</a>
-            <a class="button secondary" href="services.html">Artist packages</a>
-          </div>
+    <article class="beat-player" id="player" aria-label="Beat player">
+      <div class="beat-player-art"><img src="assets/jyw-logo.svg" alt="" aria-hidden="true"></div>
+      <div class="beat-player-copy">
+        <div class="player-identity"><p class="tag" data-current-lane>Now playing</p><h3 data-current-title>Select a beat</h3></div>
+        <p data-current-description>Choose a track below to load it into the player.</p>
+        <dl class="beat-meta"><div><dt>BPM</dt><dd data-current-bpm>--</dd></div><div><dt>Key</dt><dd data-current-key>--</dd></div><div><dt>Use</dt><dd data-current-use>Artist licensing</dd></div></dl>
+        <audio data-beat-audio controls preload="metadata" aria-label="Selected beat preview"></audio>
+        <p data-play-state role="status" aria-live="polite">Loading catalog...</p>
+        <div class="beat-dock-controls" aria-label="Playback controls">
+          <button class="button secondary" type="button" data-previous-beat disabled title="Previous beat" aria-label="Previous beat"><img src="assets/icons/lucide/skip-back.svg" width="20" height="20" alt="" aria-hidden="true"></button>
+          <button class="button primary" type="button" data-player-toggle disabled aria-label="Play selected beat" title="Play or pause"><span class="play-icon" aria-hidden="true"></span></button>
+          <button class="button secondary" type="button" data-next-beat disabled title="Next beat" aria-label="Next beat"><img src="assets/icons/lucide/skip-forward.svg" width="20" height="20" alt="" aria-hidden="true"></button>
         </div>
-        <aside class="hero-panel" aria-label="JoshYouWut buyer paths">
-          <div class="meter-card"><span>Ready now</span><strong>Beats and artist packages are built for artists who already know it is time to stop waiting.</strong></div>
-          <div class="meter-card"><span>Bigger move</span><strong>Packages, exclusives, custom production, and SYNC briefs are for records with real stakes attached.</strong></div>
-        </aside>
+        <div class="waveform-seek"><canvas data-beat-waveform aria-hidden="true"></canvas><input aria-label="Preview position" id="preview-position" data-waveform-seek type="range" min="0" max="1000" value="0" disabled aria-valuetext="0:00"></div>
+        <div class="player-time"><span data-player-elapsed>0:00</span><span aria-hidden="true"> / </span><span data-player-duration>0:00</span></div>
+        <label class="player-volume">Volume<input data-player-volume type="range" min="0" max="1" step="0.05" value="1"></label>
+        <details class="player-options"><summary aria-label="Playback settings" title="Playback settings"><img src="assets/icons/lucide/sliders-horizontal.svg" width="20" height="20" alt="" aria-hidden="true"></summary><div><label><input type="checkbox" data-auto-advance checked> Auto-advance</label><label><input type="checkbox" data-repeat-beat> Repeat</label></div></details>
+        <div class="beat-player-actions"></div>
+      </div>
+    </article>
+
+    <main id="top">
+      <section class="hero page-hero listening-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">JoshYouWut</p>
+          <h1>Your next record<br>starts here.</h1>
+          <p class="hero-lede">Original beats. Your voice. One record.</p>
+          <a class="button primary" href="#beats">Find your sound <span aria-hidden="true">&#8595;</span></a>
+        </div>
       </section>
 
-      <section class="section-shell storefront-section" aria-label="Shop JoshYouWut">
-        <div class="section-heading compact">
-          <p class="eyebrow">Choose your lane</p>
-          <h2>Go straight to what you came for.</h2>
-          <p>Pick the lane that matches how serious you are about the next record.</p>
+      <section class="section-shell split-section beat-store-section section-band beat-band" id="beats">
+        <div class="section-heading">
+          <p class="eyebrow">Catalog</p>
+          <h2>Find your sound.</h2>
+          <a href="#licensing">Compare licenses</a>
         </div>
-        <div class="storefront-grid">
-          <a class="storefront-card is-featured" href="beats.html">
-            <span>Beat store</span>
-            <strong>Stop scrolling for beats. Find the one that makes the record undeniable.</strong>
-            <small>Preview the catalog, check BPM/key, and choose the license that matches the release.</small>
-          </a>
-          <a class="storefront-card" href="services.html">
-            <span>Artist packages</span>
-            <strong>$900, $3,500, and $7,000 for artists done treating releases like drafts.</strong>
-            <small>Production, mix, master, rights, and release support for records that need to land.</small>
-          </a>
-          <a class="storefront-card" href="sync.html">
-            <span>SYNC / custom</span>
-            <strong>If the placement matters, the brief better be clear.</strong>
-            <small>For sports, film, TV, brand, creator, exclusive, or custom music needs.</small>
-          </a>
+        <div class="beat-store" data-beat-store>
+          <form class="beat-search" data-beat-search role="search" aria-label="Search beats">
+            <h3>Refine your search</h3>
+            <label>Search<input type="search" data-beat-query placeholder="Title, mood, or tag"></label>
+            <label>Genre<select data-beat-genre><option value="all">All genres</option></select></label>
+            <fieldset><legend>Tempo (BPM)</legend><label>From<input type="number" data-bpm-min min="1" max="999" inputmode="numeric" placeholder="Any"></label><label>To<input type="number" data-bpm-max min="1" max="999" inputmode="numeric" placeholder="Any"></label></fieldset>
+            <label>Key<select data-beat-key><option value="all">All keys</option></select></label>
+            <label>Sort by<select data-beat-sort><option value="featured">Featured first</option><option value="bpm-low">BPM: low to high</option><option value="bpm-high">BPM: high to low</option><option value="title">Title A-Z</option></select></label>
+            <button class="button secondary" type="reset">Clear</button>
+          </form>
+          <p data-beat-count role="status" aria-live="polite">Loading beats...</p>
+          <div data-catalog-message role="status"></div>
+          <button class="button secondary" type="button" data-catalog-retry hidden>Retry catalog</button>
+          <div class="beat-grid" data-beat-grid aria-busy="true"></div>
         </div>
       </section>
+      <section class="service-routes section-shell" aria-label="More ways to work with Josh"><a href="https://joshyouwut.com/services.html">Build a record with Josh <span aria-hidden="true">&#8599;</span></a><a href="https://joshyouwut.com/sync.html">Sync &amp; licensing <span aria-hidden="true">&#8599;</span></a></section>
+
+      <details class="section-shell licensing-section section-band license-band" id="licensing" data-license-guide>
+        <summary>Compare licenses and delivery</summary>
+        <div class="section-heading compact">
+          <p class="eyebrow">Licensing</p>
+          <h2>Choose the license that matches the ambition.</h2>
+          <p>Starter gets the idea moving. Premium gives the record more room. Exclusive/custom is for artists treating the release like an asset.</p>
+          <p>Smokey the Plug Starter includes MP3 + WAV downloads through your Gumroad receipt after successful checkout. Other beats and Premium/Exclusive licenses are arranged by inquiry.</p>
+        </div>
+        <div class="license-grid" aria-label="Beat licensing paths">
+          <article class="license-card">
+            <span>Starter lease</span>
+            <h3>Demo or first release</h3>
+            <p class="price-line">Starts at $29</p>
+            <p>Best when you need a low-friction way to test the song.</p>
+            <ul><li>Non-exclusive use</li><li>No stems</li><li>Availability shown on each beat</li></ul>
+            <a class="button secondary" href="#beats">Choose a beat</a>
+          </article>
+          <article class="license-card featured">
+            <span>Premium lease</span>
+            <h3>Serious single</h3>
+            <p class="price-line">Starts at $79</p>
+            <p>Best when the record needs stronger files and room for a proper mix.</p>
+            <ul><li>MP3/WAV plus high-quality stems/trackouts</li><li>Stems delivered within 24 hours of successful payment</li><li>No separate stem request needed</li><li>One non-exclusive song release</li></ul>
+            <a class="button primary" href="#beats">Choose a beat</a>
+          </article>
+          <article class="license-card">
+            <span>Exclusive / custom</span>
+            <h3>Own the moment</h3>
+            <p class="price-line">Custom quotes from $500+</p>
+            <p>Best when ownership, publishing, usage, or custom production has real money and strategy attached.</p>
+            <ul><li>No new leases after accepted exclusive terms</li><li>Usage and rights are handled up front</li><li>Quote before payment</li></ul>
+            <a class="button secondary" href="contact.html?offering=custom#contact">Contact Josh</a>
+          </article>
+        </div>
+      </details>
+      <dialog class="license-dialog" data-license-dialog aria-labelledby="license-title">
+        <div class="license-dialog-header"><div><p class="eyebrow">Choose your license</p><h2 id="license-title" data-license-title>Beat licensing</h2></div><button type="button" data-license-close aria-label="Close license options"><img src="assets/icons/lucide/x.svg" width="20" height="20" alt="" aria-hidden="true"></button></div>
+        <p data-license-status></p>
+        <div class="license-dialog-actions"></div>
+        <p class="license-dialog-note">Smokey the Plug Starter: MP3 + WAV downloads through your Gumroad receipt after successful checkout. Other offers require inquiry. Starter does not include stems. <a href="legal/beat-license.html">Read license terms</a>.</p>
+      </dialog>
     </main>
 
     <footer class="site-footer">
@@ -95,6 +152,7 @@
       </div>
       <a href="#top">Back to top</a>
     </footer>
-    <script src="js/site.js?v=20260831-beat-sync-marketplace"></script>
+    <script src="js/site.js?v=listening-room-v1"></script>
+    <script src="js/beat-player.js?v=20261124-unified-player"></script>
   </body>
 </html>

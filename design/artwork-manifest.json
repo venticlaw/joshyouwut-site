@@ -1,0 +1,732 @@
+{
+  "schema": "jyw-tactile-ink-v1",
+  "releaseApproval": "Collection generation and live release authorized by Josh; agent contact-sheet and structural QA completed.",
+  "beats": {
+    "407": {
+      "file": "design/407-v1.jpg",
+      "sha256": "247c9346985cf013633de8a36bf61d06ab089349e344765d431bbbf7d928d22d",
+      "version": 1,
+      "review": "approved"
+    },
+    "smokey-the-plug": {
+      "file": "design/smokey-the-plug-v1.jpg",
+      "sha256": "10218dd524149d08663459e66f93df2e407d68da583abd4d2c4824ff4106fcb4",
+      "version": 1,
+      "review": "approved"
+    },
+    "juggernaut": {
+      "file": "design/juggernaut-v1.jpg",
+      "sha256": "402eab1300c82d8fff0cb932a4a7858e0693610198913feb3e49200135ad2042",
+      "version": 1,
+      "review": "approved"
+    },
+    "beautiful-ugly": {
+      "file": "design/beautiful-ugly-v1.jpg",
+      "sha256": "49a0fbb40d7117c6efe687a90d835612ac16929f9acc97593c09df5d0810a474",
+      "version": 1,
+      "review": "approved"
+    },
+    "dance-like-you-on-fire": {
+      "file": "design/dance-like-you-on-fire-v1.jpg",
+      "sha256": "88de9bd81009c561726fb5bb53e5f3338dde2afb32bdefb00406978cb27d8751",
+      "version": 1,
+      "review": "approved"
+    },
+    "box-braids-and-hand-grenades": {
+      "file": "design/box-braids-and-hand-grenades-v1.jpg",
+      "sha256": "e0529bf1fb80cc3e4a860aa5bfd6e77ead29f487061b469d70472ee41a6fd896",
+      "version": 1,
+      "review": "approved"
+    },
+    "left-on-red": {
+      "file": "design/left-on-red-v1.jpg",
+      "sha256": "3477d0ab02aa1dbbfcbb446f9a2f904b0f4de0e9f727d9500ff73f1ccad892e5",
+      "version": 1,
+      "review": "approved"
+    },
+    "the-elite-theme": {
+      "file": "design/the-elite-theme-v1.jpg",
+      "sha256": "263a025f9af1b9a2a3d6178173b2e91d53ecfca2e3948d7c96fd20917be9f615",
+      "version": 1,
+      "review": "approved"
+    },
+    "date-night": {
+      "file": "design/date-night-v1.jpg",
+      "sha256": "7c4174ee7d9305a72547ae06c782cb1780d4614df6906328319af7d078ff7eba",
+      "version": 1,
+      "review": "approved"
+    },
+    "0r3nge": {
+      "file": "design/0r3nge-v1.jpg",
+      "sha256": "ea3639bde86f497c071211e64f0f3770a9bb2ad1041607f3b06062daad58172a",
+      "version": 1,
+      "review": "approved"
+    },
+    "a-fork-in-the-road": {
+      "file": "design/a-fork-in-the-road-v1.jpg",
+      "sha256": "d54bf9d6b71ff385e54343738a9d7a9c8a91f8c7ae1f387c8657245359681564",
+      "version": 1,
+      "review": "approved"
+    },
+    "a-little-two-late": {
+      "file": "design/a-little-two-late-v1.jpg",
+      "sha256": "bb7c55f1a52e9488bd2670a1dcda1ea21b10619d24d678a8a9a5d5f923e879f9",
+      "version": 1,
+      "review": "approved"
+    },
+    "alien-necks": {
+      "file": "design/alien-necks-v1.jpg",
+      "sha256": "b8f15bdb1025375ff5be0e924b9ec2861fe99255985a1dc9543eaf85ffb98ebf",
+      "version": 1,
+      "review": "approved"
+    },
+    "always-and-for-never-i-made-this-for-jid": {
+      "file": "design/always-and-for-never-i-made-this-for-jid-v1.jpg",
+      "sha256": "a9bb5a9ae9b37491b25ae42b4dc4cccada262017e8b73bbbfde27a314e17d732",
+      "version": 1,
+      "review": "approved"
+    },
+    "angel-threats": {
+      "file": "design/angel-threats-v1.jpg",
+      "sha256": "b66d92ac1b4955a72b79e54bced18ff79f6180771f16d2fffb9b5389a0b576b5",
+      "version": 1,
+      "review": "approved"
+    },
+    "augmented-reality": {
+      "file": "design/augmented-reality-v1.jpg",
+      "sha256": "de5fcdae913b5df32733ffba10ea0df9e24191e86c332ff75867805f26c55d6a",
+      "version": 1,
+      "review": "approved"
+    },
+    "axe-body-spray": {
+      "file": "design/axe-body-spray-v1.jpg",
+      "sha256": "4282ccdfa3c0199c68655305b99e48df212d715d8c77f51a9517ecea46825c00",
+      "version": 1,
+      "review": "approved"
+    },
+    "b-xtra": {
+      "file": "design/b-xtra-v1.jpg",
+      "sha256": "57a31417f9c7ae117da8747ca171ef48a057987640a0561e3f30d10db4e9b08e",
+      "version": 1,
+      "review": "approved"
+    },
+    "baby-powder": {
+      "file": "design/baby-powder-v1.jpg",
+      "sha256": "04b222218cc099b797d4a50c504237498ed7b38c29e8ded7b5f6820b693bea01",
+      "version": 1,
+      "review": "approved"
+    },
+    "back-to-the-clouds": {
+      "file": "design/back-to-the-clouds-v1.jpg",
+      "sha256": "c542a6a15096f9516bbddd714cf47a3084f9ca7149d8d7e36956b08b4253bf8f",
+      "version": 1,
+      "review": "approved"
+    },
+    "bargoli": {
+      "file": "design/bargoli-v1.jpg",
+      "sha256": "a97d137e2fa1b9f0d623ca2dd281ba86220674bc3186084bb2bc42cfe509b99b",
+      "version": 1,
+      "review": "approved"
+    },
+    "bb-it-s-christmas": {
+      "file": "design/bb-it-s-christmas-v1.jpg",
+      "sha256": "df2e9491694d8fdd5f693dac887eac8ddb318d26fe51b721163efba40129180e",
+      "version": 1,
+      "review": "approved"
+    },
+    "bb-tfm": {
+      "file": "design/bb-tfm-v1.jpg",
+      "sha256": "4597a81c597fe4d0403f8850409189d8de7808a6bf8eced42dcf0042838e898d",
+      "version": 1,
+      "review": "approved"
+    },
+    "blood-thinner": {
+      "file": "design/blood-thinner-v1.jpg",
+      "sha256": "3356af06f8a527bef088bc4449181ce1170674fb67defa08d9c0ddb98e2e69a4",
+      "version": 1,
+      "review": "approved"
+    },
+    "bone-crusher": {
+      "file": "design/bone-crusher-v1.jpg",
+      "sha256": "419543f93090b030a1095ab2266aefa69f67399f4e8907c821f1b4138260773d",
+      "version": 1,
+      "review": "approved"
+    },
+    "bougie-breakfast": {
+      "file": "design/bougie-breakfast-v1.jpg",
+      "sha256": "e3e3cb1830dd9ad01037c2c2c2416d24c1ca070ae019acb7a5278a34fd1fece9",
+      "version": 1,
+      "review": "approved"
+    },
+    "breach": {
+      "file": "design/breach-v1.jpg",
+      "sha256": "c981790278fac966d3c4a8f83db1913220645fc46d7b32d8190537b7c6bd3e50",
+      "version": 1,
+      "review": "approved"
+    },
+    "bus-toss": {
+      "file": "design/bus-toss-v1.jpg",
+      "sha256": "01a6ec1fcfea0cc2c48e846a5ea064fa7223c93a404c70343dce14525f486ae2",
+      "version": 1,
+      "review": "approved"
+    },
+    "canned-food-and-man-boobs": {
+      "file": "design/canned-food-and-man-boobs-v1.jpg",
+      "sha256": "ec922f8b88e276e950023fb1acbf93d5e7c31b394793f1a079c27dabbe7a00eb",
+      "version": 1,
+      "review": "approved"
+    },
+    "carmello-girl": {
+      "file": "design/carmello-girl-v1.jpg",
+      "sha256": "1fb5ed3e437cdc7ab072bc62e6eaaeacffce768864d5455d64aa71e2e01479a8",
+      "version": 1,
+      "review": "approved"
+    },
+    "catch-me-6lackin": {
+      "file": "design/catch-me-6lackin-v1.jpg",
+      "sha256": "c88d80dd555d8dfb6b7eacfda3d060b9d936f81d96eba90b18e727cc4381dc03",
+      "version": 1,
+      "review": "approved"
+    },
+    "clear-darkness": {
+      "file": "design/clear-darkness-v1.jpg",
+      "sha256": "5f44d90913f4eab6345c0a4ad71dc04db6cf10480f5eaf635ae1de35fff4bffb",
+      "version": 1,
+      "review": "approved"
+    },
+    "coi-pilot": {
+      "file": "design/coi-pilot-v1.jpg",
+      "sha256": "2113cd3830ff3ef203924cde25150c4012b506ee43c88c4468b097d1fd752725",
+      "version": 1,
+      "review": "approved"
+    },
+    "concrete-cowboys": {
+      "file": "design/concrete-cowboys-v1.jpg",
+      "sha256": "317c65c8743cd487797b987be07dcc9f6503e5921a628119c917a68d56850f1f",
+      "version": 1,
+      "review": "approved"
+    },
+    "cucaine-sugar": {
+      "file": "design/cucaine-sugar-v1.jpg",
+      "sha256": "5b08ae8af658f08565988805747464945268ded60df3903b840e42e455c72ad4",
+      "version": 1,
+      "review": "approved"
+    },
+    "custom-mary-i-made-this-for-jid": {
+      "file": "design/custom-mary-i-made-this-for-jid-v1.jpg",
+      "sha256": "9b142fe520a080f16442dd2f442fd1760cac850e461238732bcce3240e04f91b",
+      "version": 1,
+      "review": "approved"
+    },
+    "dart-in": {
+      "file": "design/dart-in-v1.jpg",
+      "sha256": "b82c3600ef8e994b5b7de0203f5022aba03c7d982381f06a68c8af2c5c3cf943",
+      "version": 1,
+      "review": "approved"
+    },
+    "die-happier-kyrie": {
+      "file": "design/die-happier-kyrie-v1.jpg",
+      "sha256": "638c4c0e6907a50bf7fd81d5b08785d833a8a2bf73a86d9cf686a5d14dedf898",
+      "version": 1,
+      "review": "approved"
+    },
+    "ego-slap-in-orlando": {
+      "file": "design/ego-slap-in-orlando-v1.jpg",
+      "sha256": "f80b064342ac474b16b6c13e5cbdc6c01a0283d0a4f66009cfd3827148107018",
+      "version": 1,
+      "review": "approved"
+    },
+    "electrolyte-beer": {
+      "file": "design/electrolyte-beer-v1.jpg",
+      "sha256": "a279d2b6057be09c311d5d53edc33ff769ae19ee6ce1f01eed9ccbab94367a90",
+      "version": 1,
+      "review": "approved"
+    },
+    "emotional-damage": {
+      "file": "design/emotional-damage-v1.jpg",
+      "sha256": "a8649ff182446b1ad30dd1911c84bad6e130d91c985d824f24215360d380aa84",
+      "version": 1,
+      "review": "approved"
+    },
+    "exquisite-edges": {
+      "file": "design/exquisite-edges-v1.jpg",
+      "sha256": "ef9333fa4388b829a3c43cffa08f978066db0750d39dd268fbbd80f1910affd6",
+      "version": 1,
+      "review": "approved"
+    },
+    "fish-bowl": {
+      "file": "design/fish-bowl-v1.jpg",
+      "sha256": "ce7143437fb8817f1a2ec0f7e69db368b69f416a9e584774877b0e431335f8e6",
+      "version": 1,
+      "review": "approved"
+    },
+    "four-letter-words": {
+      "file": "design/four-letter-words-v1.jpg",
+      "sha256": "99283c3e91ed7d4ee17416122ddd4080a47f0e002e1bbcf888a6643168567ed8",
+      "version": 1,
+      "review": "approved"
+    },
+    "funk-it-i-m-dope": {
+      "file": "design/funk-it-i-m-dope-v1.jpg",
+      "sha256": "02a824899c75ddba29a66db4ad796ce4e9cf7eba7f2d265f577f5783ae4d6c6a",
+      "version": 1,
+      "review": "approved"
+    },
+    "gallon-hat": {
+      "file": "design/gallon-hat-v1.jpg",
+      "sha256": "54a5a8e0a805021eb410392eb374dbd9fdc676b1e56b09868316180cb1a5fea6",
+      "version": 1,
+      "review": "approved"
+    },
+    "garden-of-heathens": {
+      "file": "design/garden-of-heathens-v1.jpg",
+      "sha256": "d665e443531e7d01ca28c38c844fd7c5f9f6079a2b980a00bff18d59104a9151",
+      "version": 1,
+      "review": "approved"
+    },
+    "gasping": {
+      "file": "design/gasping-v1.jpg",
+      "sha256": "6fc38faf885455647a34cbf530db84c0d137cecadbf96560d30a13ae9754339f",
+      "version": 1,
+      "review": "approved"
+    },
+    "group-chats": {
+      "file": "design/group-chats-v1.jpg",
+      "sha256": "1a574a558e0cece370c61c5f3316d8d55a7cad2c84992402f1f54faf4eab8a83",
+      "version": 1,
+      "review": "approved"
+    },
+    "hamp-town": {
+      "file": "design/hamp-town-v1.jpg",
+      "sha256": "c70be09d3284b40230474c39e75a1616c7fc34edc34e907f55885b606a095c94",
+      "version": 1,
+      "review": "approved"
+    },
+    "he-ded-2-me": {
+      "file": "design/he-ded-2-me-v1.jpg",
+      "sha256": "e0f6d0e6ece7f55b2ae653b11bb55189f2a9b79e09329982783dcacf15308556",
+      "version": 1,
+      "review": "approved"
+    },
+    "high-notes-and-henny": {
+      "file": "design/high-notes-and-henny-v1.jpg",
+      "sha256": "7929f87c5853b9520b09ce57183995e5dd632969f5e3a4453926c8e2291a1fbb",
+      "version": 1,
+      "review": "approved"
+    },
+    "huggies": {
+      "file": "design/huggies-v1.jpg",
+      "sha256": "5a506f2d59d835e6cae7e90b57cd1f4573cdb6eb36e216934191098116bba53b",
+      "version": 1,
+      "review": "approved"
+    },
+    "i-guess-it-s-over": {
+      "file": "design/i-guess-it-s-over-v1.jpg",
+      "sha256": "2c7ebddeab3d2b6fd1a3b1dadf070ecb98f72aab6dda1aa0ccb5fc45a0b027ba",
+      "version": 1,
+      "review": "approved"
+    },
+    "i-m-right": {
+      "file": "design/i-m-right-v1.jpg",
+      "sha256": "3fd376a7c6d8cac3a601035499d06e6399c22b8de31c0049b6ad818df4d63705",
+      "version": 1,
+      "review": "approved"
+    },
+    "jelly-stains": {
+      "file": "design/jelly-stains-v1.jpg",
+      "sha256": "7834e2ad0c3e61d9141e889f4e7a182f36bea896e705eaa72b75cfe67f1611e1",
+      "version": 1,
+      "review": "approved"
+    },
+    "josh-wednesday": {
+      "file": "design/josh-wednesday-v1.jpg",
+      "sha256": "2a206aa2b3da626a08a3b59fc3586992159e8eac65d1470a73edeb074044c635",
+      "version": 1,
+      "review": "approved"
+    },
+    "josh-will-made-it": {
+      "file": "design/josh-will-made-it-v1.jpg",
+      "sha256": "f5a7db2122c2f722110e95fc87324e3925c5046b4592ce640a1caf87db1f1aec",
+      "version": 1,
+      "review": "approved"
+    },
+    "kendrick-spirit": {
+      "file": "design/kendrick-spirit-v1.jpg",
+      "sha256": "34ece1b2a723bfa51e2cca5077b1cee6bb8d4ee9deb4963046c028a61efe1782",
+      "version": 1,
+      "review": "approved"
+    },
+    "kodak-s-cuzzo": {
+      "file": "design/kodak-s-cuzzo-v1.jpg",
+      "sha256": "52c561bc7ae71a03a2ca9aa173432a2a80ba97c0e098319b85e001bd02e2be63",
+      "version": 1,
+      "review": "approved"
+    },
+    "layed-flights-and-crisp-nikez": {
+      "file": "design/layed-flights-and-crisp-nikez-v1.jpg",
+      "sha256": "387c816d412a92efbeceb087fa6d2f9ad4d8415b96041bc275738b12831c040c",
+      "version": 1,
+      "review": "approved"
+    },
+    "logo-johnson": {
+      "file": "design/logo-johnson-v1.jpg",
+      "sha256": "49541c4a6d55536aacba9bf961c3a2cdbef389cac9d1f1cd11bd54e1a3fdb422",
+      "version": 1,
+      "review": "approved"
+    },
+    "love-gos": {
+      "file": "design/love-gos-v1.jpg",
+      "sha256": "ccb63cc63e49d14b3c8bb9109f5e4ed95284683eaa11c23e9470d2e9445ab91d",
+      "version": 1,
+      "review": "approved"
+    },
+    "make-no-difference": {
+      "file": "design/make-no-difference-v1.jpg",
+      "sha256": "f1a708ab9b248c5d181103a6fa6572e7f548ac5b87f4e494ef98f1c15a070b82",
+      "version": 1,
+      "review": "approved"
+    },
+    "man-piece": {
+      "file": "design/man-piece-v1.jpg",
+      "sha256": "758d9bb57a909b8ba07c3f5fdd4c47b365fbee5c74c9d6672d22a33598fc195d",
+      "version": 1,
+      "review": "approved"
+    },
+    "mashed-yucca": {
+      "file": "design/mashed-yucca-v1.jpg",
+      "sha256": "62009a31ae968eccb459b431a4b60594a21d133340c799c516b912969ec6295b",
+      "version": 1,
+      "review": "approved"
+    },
+    "me-no-nice": {
+      "file": "design/me-no-nice-v1.jpg",
+      "sha256": "0a430c08e6f0ad7d4260de818d27f96506a4573f35d1f3efe65598c905b12679",
+      "version": 1,
+      "review": "approved"
+    },
+    "metatate": {
+      "file": "design/metatate-v1.jpg",
+      "sha256": "518767d87a2fc4eef3bb943c2f7704d1e4c74b926163c7b346aee0f9838b706b",
+      "version": 1,
+      "review": "approved"
+    },
+    "mosh-potatoes": {
+      "file": "design/mosh-potatoes-v1.jpg",
+      "sha256": "f05c558151f1b875922cda46d75724003e239f260584c074c0298a0048cef76b",
+      "version": 1,
+      "review": "approved"
+    },
+    "mr-glass": {
+      "file": "design/mr-glass-v1.jpg",
+      "sha256": "5c66a6d7e45fe78780aa83fcdee5ef1db7d377f02b89fa2c3613c16a4d1af26f",
+      "version": 1,
+      "review": "approved"
+    },
+    "mr-rogers": {
+      "file": "design/mr-rogers-v1.jpg",
+      "sha256": "c4141fe2a45eb057da7ed3f6c706d56bb9c11e20c03e9ca44b4201b87e8f50ed",
+      "version": 1,
+      "review": "approved"
+    },
+    "never-have-i": {
+      "file": "design/never-have-i-v1.jpg",
+      "sha256": "ab5b7b77fd68a54988898111dac2c92875e3c12ed7a6723d126f926e209ead2e",
+      "version": 1,
+      "review": "approved"
+    },
+    "nights-away": {
+      "file": "design/nights-away-v1.jpg",
+      "sha256": "9d6cecfd2e3be6a20e11cb08b308f3f5eb61c04dc8ca3c35c696f3f36d071fa3",
+      "version": 1,
+      "review": "approved"
+    },
+    "nissan-maxima": {
+      "file": "design/nissan-maxima-v1.jpg",
+      "sha256": "22f8f260c05f70f08b05e7e7156db1e63167322419ac91ede1401230b43a083d",
+      "version": 1,
+      "review": "approved"
+    },
+    "no-per-diem": {
+      "file": "design/no-per-diem-v1.jpg",
+      "sha256": "506f56ad29dde48ee0f756051bc70d79c0b900c3b1f5bb60b60282de49aeb818",
+      "version": 1,
+      "review": "approved"
+    },
+    "nobody": {
+      "file": "design/nobody-v1.jpg",
+      "sha256": "8578abb025b9373912c819679a9c24b81ed7fa70b4179f71e0e35c66ef0d2a86",
+      "version": 1,
+      "review": "approved"
+    },
+    "odee": {
+      "file": "design/odee-v1.jpg",
+      "sha256": "6e840a5cc59a871da3800490dbdb4dafa9c7bb5ed9582fbd5888e22f134188ff",
+      "version": 1,
+      "review": "approved"
+    },
+    "offerings": {
+      "file": "design/offerings-v1.jpg",
+      "sha256": "6229f2eea87f770fb10c9535f3a09cf8795b62034b7bb0bfb123990bad9f41fb",
+      "version": 1,
+      "review": "approved"
+    },
+    "outdoors": {
+      "file": "design/outdoors-v1.jpg",
+      "sha256": "e13429176693c141d2aa61a765c2e9269fd68f1e855542aa8ff4406aa6c9da71",
+      "version": 1,
+      "review": "approved"
+    },
+    "pair-of-dimes": {
+      "file": "design/pair-of-dimes-v1.jpg",
+      "sha256": "43a7a6e1dd3d3368009f0fda86b0c003c70fdb179a0859743d953ab7e54b2606",
+      "version": 1,
+      "review": "approved"
+    },
+    "palm-trees-and-black-needs": {
+      "file": "design/palm-trees-and-black-needs-v1.jpg",
+      "sha256": "1fb86e3ea987c6eb7391cf95dceae4b69a2a06e4242ca3591c6f75086ed8774f",
+      "version": 1,
+      "review": "approved"
+    },
+    "peasants-adoration": {
+      "file": "design/peasants-adoration-v1.jpg",
+      "sha256": "632ec0d90da31975e72baccb8ff21443d8541caf891ea6a100479e6fd3833b28",
+      "version": 1,
+      "review": "approved"
+    },
+    "polar-bear": {
+      "file": "design/polar-bear-v1.jpg",
+      "sha256": "7cf28136708d6bd0d8548dabce09e635040fe2e95d4fff7967e8bb6e782148e6",
+      "version": 1,
+      "review": "approved"
+    },
+    "polite-pig": {
+      "file": "design/polite-pig-v1.jpg",
+      "sha256": "add6885b4e70ac1ac7e90384ef38b79e44d771954f1f5f3fe17622efba1b4e02",
+      "version": 1,
+      "review": "approved"
+    },
+    "porkin-beans-and-dreams": {
+      "file": "design/porkin-beans-and-dreams-v1.jpg",
+      "sha256": "eab845b265427dd31fa3b26004ff7a2c80d3951d9cbca9cea66dee25a4a2d4d6",
+      "version": 1,
+      "review": "approved"
+    },
+    "pronoun-her": {
+      "file": "design/pronoun-her-v1.jpg",
+      "sha256": "faebfc68a82816892ab5d13d6946102543cd64bf46ca12f0d9c55da70e980b34",
+      "version": 1,
+      "review": "approved"
+    },
+    "pulling-strings": {
+      "file": "design/pulling-strings-v1.jpg",
+      "sha256": "70da17c9859a99466328e27c34de7a18d0fb9a9962724bd185acc01eb89bc439",
+      "version": 1,
+      "review": "approved"
+    },
+    "pupil-to-pupil": {
+      "file": "design/pupil-to-pupil-v1.jpg",
+      "sha256": "96469ae87b5e0dc83c4d9f1c19fb0f1cf23379a8092dacafb929e1157baea9f8",
+      "version": 1,
+      "review": "approved"
+    },
+    "rare": {
+      "file": "design/rare-v1.jpg",
+      "sha256": "04a1110f716884ef88e69881494610ae3092c6f4e72e38f4a2966c5215a18002",
+      "version": 1,
+      "review": "approved"
+    },
+    "red-lobster": {
+      "file": "design/red-lobster-v1.jpg",
+      "sha256": "802821760bb96bc45620be91b53257ff98800f9bd831b30d9d276ac750468af5",
+      "version": 1,
+      "review": "approved"
+    },
+    "rejoice": {
+      "file": "design/rejoice-v1.jpg",
+      "sha256": "65a53bd075e1f87ae694714a950f14e29b4d7e80254aa80004d5426de5fa764c",
+      "version": 1,
+      "review": "approved"
+    },
+    "rob-kardashian": {
+      "file": "design/rob-kardashian-v1.jpg",
+      "sha256": "0dc651ffbc9ef4ad36ad1557dc4deb61fd7116ef8a8149367239eb19f7298da8",
+      "version": 1,
+      "review": "approved"
+    },
+    "savage-reflection": {
+      "file": "design/savage-reflection-v1.jpg",
+      "sha256": "67219c61f88a6ed77217e56a5c59716e48ff38c9a0e25e092221a6dcd2e98078",
+      "version": 1,
+      "review": "approved"
+    },
+    "smallpox-blankies": {
+      "file": "design/smallpox-blankies-v1.jpg",
+      "sha256": "7e7391eade4dd9426ba0fa9b860c09fb7d89b9da3e56d5b469102937a363096a",
+      "version": 1,
+      "review": "approved"
+    },
+    "smelling-like-ny": {
+      "file": "design/smelling-like-ny-v1.jpg",
+      "sha256": "5bad26c0fc134f36aa39b7fcff14dce4e71fb87db3a7ec7a7ce9125edc8a82d3",
+      "version": 1,
+      "review": "approved"
+    },
+    "smile": {
+      "file": "design/smile-v1.jpg",
+      "sha256": "98e618691c3eae7027ce61f7a57ccf390214a175cc9725055a1eff693d9d7f6f",
+      "version": 1,
+      "review": "approved"
+    },
+    "smooth-criminal": {
+      "file": "design/smooth-criminal-v1.jpg",
+      "sha256": "28cf639513ea184ffc1ed45911dc92b168e86139ba56138b23fdf2bf25d6355d",
+      "version": 1,
+      "review": "approved"
+    },
+    "squid-games": {
+      "file": "design/squid-games-v1.jpg",
+      "sha256": "91d8287482e35833164d6effd09ed0ea843cc68dc15097bde8eb0485c6587cec",
+      "version": 1,
+      "review": "approved"
+    },
+    "stable": {
+      "file": "design/stable-v1.jpg",
+      "sha256": "a3aa9750fabd2870d54fe9d12eacfdbfac7bd34f1b814eee4d95c496b4e54b98",
+      "version": 1,
+      "review": "approved"
+    },
+    "sturdy": {
+      "file": "design/sturdy-v1.jpg",
+      "sha256": "41c2e6240f5527b042ea46add3c5dce2492816591631ef8f3b74f9899e82d75b",
+      "version": 1,
+      "review": "approved"
+    },
+    "sunny-side-of-hell": {
+      "file": "design/sunny-side-of-hell-v1.jpg",
+      "sha256": "fb15e3ac2be1661278dc5e21c8397d86bf17450977c18235e818b0195c74d0b5",
+      "version": 1,
+      "review": "approved"
+    },
+    "tbh-fu": {
+      "file": "design/tbh-fu-v1.jpg",
+      "sha256": "efc92c730e0af50efd7080d80240ce453dbc8d5404ffa9faa4ee0df63a7deb40",
+      "version": 1,
+      "review": "approved"
+    },
+    "the-gentlemen": {
+      "file": "design/the-gentlemen-v1.jpg",
+      "sha256": "e7cb9ddf60cb65f8d67ef96c00067e6d4a85fc43cdd07499021812f66fb3bcd7",
+      "version": 1,
+      "review": "approved"
+    },
+    "the-perc-of-life": {
+      "file": "design/the-perc-of-life-v1.jpg",
+      "sha256": "c25f2a50dd8a7a0d85bf14ed1615dac37c436b46642b0048f524728988790c7b",
+      "version": 1,
+      "review": "approved"
+    },
+    "tickled-rollie": {
+      "file": "design/tickled-rollie-v1.jpg",
+      "sha256": "463162c795168beb2b4f5975b142d4b4aaa759d1f9ed782607c412ec74817998",
+      "version": 1,
+      "review": "approved"
+    },
+    "tiller-infinity-and-beyond": {
+      "file": "design/tiller-infinity-and-beyond-v1.jpg",
+      "sha256": "893553460edc2632acf0e128dbf618a577eba9ae5de7c3b3d57a2f48c9cb70ba",
+      "version": 1,
+      "review": "approved"
+    },
+    "too-little-too-late": {
+      "file": "design/too-little-too-late-v1.jpg",
+      "sha256": "acb87bb7bcb4884f9217467233bf85b9cddd354d4856119fe6ce15fe1121787a",
+      "version": 1,
+      "review": "approved"
+    },
+    "u-will-know": {
+      "file": "design/u-will-know-v1.jpg",
+      "sha256": "d582ba01160965c7e7cbb12fb5ef18ffa6d7bb10b0b4c0b9f4e1df4428582584",
+      "version": 1,
+      "review": "approved"
+    },
+    "uber-black": {
+      "file": "design/uber-black-v1.jpg",
+      "sha256": "5cea82260a8369631f18a9e3bba52132d24a724ebfd7c403e1d6d916ebe0b813",
+      "version": 1,
+      "review": "approved"
+    },
+    "unity-i-made-this-for-jid": {
+      "file": "design/unity-i-made-this-for-jid-v1.jpg",
+      "sha256": "ac9bf7738492c034b73b94d36ba3b7b3482175e1a1dce068a7f0a8d964564e1f",
+      "version": 1,
+      "review": "approved"
+    },
+    "unreasonable-clout": {
+      "file": "design/unreasonable-clout-v1.jpg",
+      "sha256": "53e54164ba517cdf7aa01d8ccca0047032e9a0ddb32c69c0300d3b756e46a28e",
+      "version": 1,
+      "review": "approved"
+    },
+    "upper-case-gee": {
+      "file": "design/upper-case-gee-v1.jpg",
+      "sha256": "805910f2ebd447af229c9c68d1dda62b3bafd4034ad046c3959ecc0e45e3241e",
+      "version": 1,
+      "review": "approved"
+    },
+    "valentina": {
+      "file": "design/valentina-v1.jpg",
+      "sha256": "f839c919ee494bdfa28c63bbdbf77f3e3b936e2aa85fee853bf237fec73f93e2",
+      "version": 1,
+      "review": "approved"
+    },
+    "vandalized-humor": {
+      "file": "design/vandalized-humor-v1.jpg",
+      "sha256": "d66fa36645bc572724f93685bafc0158d18c0d80d214b2140f35c08d3007f88a",
+      "version": 1,
+      "review": "approved"
+    },
+    "vayner-chucks": {
+      "file": "design/vayner-chucks-v1.jpg",
+      "sha256": "b69ab0b29b825b3db1c253ef46e508b47a0de9cdcd0b8044b4f9ca2574fead1b",
+      "version": 1,
+      "review": "approved"
+    },
+    "venti-fried-chicken": {
+      "file": "design/venti-fried-chicken-v1.jpg",
+      "sha256": "9d6765bc1251ae6753a969f32ef47c90bd3b4b4c834bfd1ebbfe6a19425330c9",
+      "version": 1,
+      "review": "approved"
+    },
+    "wasting-away-from-you": {
+      "file": "design/wasting-away-from-you-v1.jpg",
+      "sha256": "d8cdf86c30fe046ac17c6a364c6007a570985b171c64f785d51919f2c3fdf832",
+      "version": 1,
+      "review": "approved"
+    },
+    "wet-wings": {
+      "file": "design/wet-wings-v1.jpg",
+      "sha256": "a0dd43946ec658d6f587ae3b17733f129929e6c1cb29dc82742443ed6a72e7c4",
+      "version": 1,
+      "review": "approved"
+    },
+    "windex-and-napkins": {
+      "file": "design/windex-and-napkins-v1.jpg",
+      "sha256": "83c20385cc3f9a56403a80507e40e8a5684e5d56f405037ab4b486d56c6e021f",
+      "version": 1,
+      "review": "approved"
+    },
+    "yamoma-your-mama": {
+      "file": "design/yamoma-your-mama-v1.jpg",
+      "sha256": "c414dbc4edec7aaa77f504a1c4204a5f17a2fb76e099304ec56c143827c553fe",
+      "version": 1,
+      "review": "approved"
+    },
+    "your-my-xmas-miracle": {
+      "file": "design/your-my-xmas-miracle-v1.jpg",
+      "sha256": "55ed3d087a72adcccead90c01fedd5ca6d91b4dbad3c457516ee991d37008464",
+      "version": 1,
+      "review": "approved"
+    }
+  }
+}
