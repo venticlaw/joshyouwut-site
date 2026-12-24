@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const source = fs.readFileSync(new URL('../js/site.js', import.meta.url), 'utf8');
+const config = JSON.parse(fs.readFileSync(new URL('../assets/commerce/checkout-config.json', import.meta.url)));
+const start = source.indexOf('const validBeatCheckoutUrl =');
+const end = source.indexOf('const buildBeatCheckoutAction =', start);
+const validate = vm.runInNewContext(`let checkoutConfig = ${JSON.stringify(config)}; ${source.slice(start, end)} validBeatCheckoutUrl;`, {URL});
+const url = 'https://techsmith175.gumroad.com/l/thuxb';
+assert.equal(validate(url), url);
+for (const bad of ['http://techsmith175.gumroad.com/l/thuxb', 'https://other.gumroad.com/l/thuxb', 'https://techsmith175.gumroad.com/l/bassphat-full', url + '?product=other', url + '#other', 'https://user@techsmith175.gumroad.com/l/thuxb', 'https://techsmith175.gumroad.com:444/l/thuxb', 'https://techsmith175.gumroad.com.evil.test/l/thuxb']) assert.equal(validate(bad), '');
+assert.equal(config.public_active, true);
+assert.equal(config.products.beat_starter.live, true);
+assert.equal(config.products.beat_starter.verified, true);
+assert.deepEqual(config.products.beat_starter.checkout_urls_by_beat, {'smokey-the-plug':url});
+assert.equal(config.products.beat_starter.price, '$29');
+assert.equal(config.products.beat_starter.checkout_url, '');
+assert.equal(config.products.beat_premium.live, false);
+assert.equal(config.products.beat_premium.inquiry_only, true);
+assert.deepEqual(config.products.beat_premium.checkout_urls_by_beat, {});
+console.log('PASS: exact Smokey product/merchant, $29 mapping, unsafe URL rejection, unmapped beats and Premium remain inquiry-only.');

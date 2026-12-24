@@ -1,12 +1,12 @@
 {
-  "provider": "lemon_squeezy",
+  "provider": "gumroad",
   "store": {
     "name": "JoshYouWut",
     "id": null,
     "url": "https://joshyouwut.com"
   },
-  "public_active": false,
-  "mode": "inquiry_only",
+  "public_active": true,
+  "mode": "single_beat_starter",
   "inactive_label": "Ask about availability",
   "active_label": "Buy now",
   "products": {
@@ -15,11 +15,16 @@
       "kind": "beat_license",
       "price": "$29",
       "checkout_url": "",
-      "checkout_urls_by_beat": {},
+      "checkout_urls_by_beat": {
+        "smokey-the-plug": "https://techsmith175.gumroad.com/l/thuxb"
+      },
       "fallback_offering": "beat",
-      "live": false,
-      "test_mode": null,
-      "fulfillment": "manual_after_order_review"
+      "live": true,
+      "verified": true,
+      "test_mode": false,
+      "fulfillment": "gumroad_native",
+      "product_id": "thuxb",
+      "terms_revision": "smokey-starter-v1"
     },
     "beat_premium": {
       "name": "Premium Lease",
@@ -66,7 +71,7 @@
   },
   "notes": [
     "JoshYouWut beat licensing and artist services.",
-    "Starter checkout requires a verified live beat product. Premium and Exclusive are inquiry-only."
+    "Only Smokey the Plug Starter is available through verified Gumroad checkout. All other beats, Premium and Exclusive remain inquiry-only."
   ],
-  "updated_at": "2026-11-24"
+  "updated_at": "2026-12-24"
 }

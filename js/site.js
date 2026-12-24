@@ -112,7 +112,7 @@ const productInterestInput = document.querySelector("[data-product-interest]");
 const customerPriceInput = document.querySelector("[data-customer-price]");
 const submitLabel = document.querySelector("[data-submit-label]");
 const commerceConfigUrl = new URL("../assets/commerce/checkout-config.json", document.currentScript?.src || window.location.href);
-commerceConfigUrl.searchParams.set("v", "20261127-stripe-manual-fulfillment");
+commerceConfigUrl.searchParams.set("v", "20261224-gumroad-starter");
 const commerceConfigPath = commerceConfigUrl.href;
 
 let activeBeatIndex = -1;
@@ -134,6 +134,9 @@ const validBeatCheckoutUrl = (value) => {
     if (url.protocol !== "https:" || url.username || url.password || url.port || url.hash) return "";
     if (checkoutConfig?.provider === "stripe") {
       return url.hostname === "buy.stripe.com" && /^\/[a-zA-Z0-9]+$/.test(url.pathname) && !url.search ? url.href : "";
+    }
+    if (checkoutConfig?.provider === "gumroad") {
+      return url.hostname === "techsmith175.gumroad.com" && url.pathname === "/l/thuxb" && !url.search ? url.href : "";
     }
     return checkoutConfig?.provider === "lemon_squeezy" && /^[a-z0-9-]+\.lemonsqueezy\.com$/i.test(url.hostname) &&
       url.pathname.startsWith("/checkout/") ? url.href : "";
@@ -753,7 +756,7 @@ const getCheckoutProduct = (productKey) => checkoutConfig?.products?.[productKey
 
 const canUseCheckout = (product) =>
   Boolean(checkoutConfig?.public_active === true && validBeatCheckoutUrl(product?.checkout_url) &&
-    (checkoutConfig.provider !== "stripe" || (product.live === true && product.verified === true)));
+    (!["stripe", "gumroad"].includes(checkoutConfig.provider) || (product.live === true && product.verified === true)));
 
 const validCheckoutUrlsByKey = (urlsByKey = {}) =>
   Object.fromEntries(
