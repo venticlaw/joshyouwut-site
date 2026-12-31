@@ -25,6 +25,16 @@
     <link rel="stylesheet" href="css/site.css?v=20260801-mobile-card-contrast">
     <link rel="stylesheet" href="css/beat-store.css?v=20261124-unified">
     <link rel="stylesheet" href="css/listening-room.css?v=listening-room-v1">
+    <style>
+      .jyw-about {margin-block: clamp(2rem,5vw,4rem); padding: clamp(1.3rem,4vw,3rem); display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); gap:clamp(1.4rem,4vw,3.5rem); align-items:start; background:#101011; color:#f2f2f2; border:1px solid #393939; border-radius:12px;}
+      .jyw-about-portrait {margin:0; width:100%; max-width:24rem; aspect-ratio:1; overflow:hidden; background:#000; border:1px solid #393939; border-radius:8px; display:grid; place-items:center;}
+      .jyw-about-portrait img {display:block; width:100%; height:100%; object-fit:contain;}
+      .jyw-about .eyebrow {color:#f2f2f2; letter-spacing:.14em;}
+      .jyw-about h2 {color:#fff; max-width:none; font-size:clamp(2rem,4.5vw,3.6rem); margin-bottom:1.1rem;}
+      .jyw-about-copy p:not(.eyebrow) {color:#ddd; line-height:1.7; margin:0 0 1rem;}
+      .jyw-about-copy p:last-child {margin-bottom:0; color:#fff; font-weight:800;}
+      @media (max-width:760px) {.jyw-about {grid-template-columns:1fr;} .jyw-about-portrait {max-width:16rem;}}
+    </style>
   </head>
   <body class="beat-store-page listening-room">
     <header class="site-header" data-site-header>
@@ -37,6 +47,7 @@
         <a href="https://joshyouwut.com/services.html">Services</a>
         <a href="#beats">Beats</a>
         <a href="https://joshyouwut.com/sync.html">SYNC</a>
+        <a href="#about">About</a>
         <a class="nav-cta" href="https://joshyouwut.com/services.html">Artist packages</a>
       </nav>
     </header>
@@ -131,6 +142,21 @@
           </article>
         </div>
       </details>
+      <section class="section-shell jyw-about" id="about" aria-labelledby="about-heading">
+        <figure class="jyw-about-portrait">
+          <img src="assets/jyw-logo.svg" alt="Official JoshYouWut logo" width="1536" height="1536" loading="lazy" decoding="async">
+        </figure>
+        <div class="jyw-about-copy">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-heading">One artist. No box.</h2>
+          <p>I'm JoshYouWut, an independent artist, producer and veteran representing Orlando, Florida.</p>
+          <p>I make music from a real place. Some days that means hip-hop. Other days it's house, soul, or something completely different. We're multifaceted as human beings, so why should the music we create be any different?</p>
+          <p>I'm hands-on with every part of the process. I make my beats, record my own vocals, mix and master my records, create my artwork, produce my videos, and make music for sync licensing. The music is human-made, never AI-generated.</p>
+          <p>My experiences have taught me a lot about survival, love, leadership, discipline, and giving yourself room to grow. That's what I bring to the music and the conversations surrounding it. I'm not here to chase trends or pretend I have life figured out. I'm here to create honestly and share what I've learned along the way.</p>
+          <p>If something I create makes you feel understood, challenges your perspective, or reminds you to keep going, then I've done what I came here to do.</p>
+          <p>Real music. Real perspective. No box.</p>
+        </div>
+      </section>
       <dialog class="license-dialog" data-license-dialog aria-labelledby="license-title">
         <div class="license-dialog-header"><div><p class="eyebrow">Choose your license</p><h2 id="license-title" data-license-title>Beat licensing</h2></div><button type="button" data-license-close aria-label="Close license options"><img src="assets/icons/lucide/x.svg" width="20" height="20" alt="" aria-hidden="true"></button></div>
         <p data-license-status></p>
